@@ -34,7 +34,7 @@ RaceAnalytics provides two core modes:
 - **Live Mode** — real-time feedback while the car is driving
 - **Offline Mode** — post-lap analysis and insights dashboard
 
-> ⚠️ Note: The AI co-driver (copilot API) is disabled in this demo version.
+> ⚠️ Note: The AI Copilot API is disabled in this demo version.
 
 ---
 
