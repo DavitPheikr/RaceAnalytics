@@ -1,0 +1,47 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: backend
+    container_name: raceanalytics_backend
+    working_dir: /workspace/backend
+    command: >-
+      /bin/bash -lc
+      "mkdir -p /workspace/data
+      && if [ ! -f \"$$SQLITE_DB_PATH\" ] && [ -f \"$$SQLITE_SEED_FILE\" ]; then cp \"$$SQLITE_SEED_FILE\" \"$$SQLITE_DB_PATH\"; fi
+      && python manage.py migrate
+      && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DJANGO_DB_ENGINE: django.db.backends.sqlite3
+      DJANGO_DB_NAME: /workspace/data/raceanalytics.sqlite3
+      SQLITE_DB_PATH: /workspace/data/raceanalytics.sqlite3
+      SQLITE_SEED_FILE: /workspace/data/db.sqlite3
+    volumes:
+      - ./backend:/workspace/backend
+      - ./data:/workspace/data
+    ports:
+      - "8000:8000"
+    stdin_open: true
+    tty: true
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: frontend
+    container_name: raceanalytics_frontend
+    working_dir: /workspace/frontend
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "8080"]
+    volumes:
+      - ./frontend:/workspace/frontend
+      - frontend_node_modules:/workspace/frontend/node_modules
+    ports:
+      - "8080:8080"
+    depends_on:
+      - backend
+    stdin_open: true
+    tty: true
+
+volumes:
+  frontend_node_modules:

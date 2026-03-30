@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.local
+.env.*.local
+
+# build output
+.next/
+dist/
+build/
+
+# logs
+*.log
+
+# sqlite databases
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-shm
+*.sqlite3-wal
+
+data/*.sqlite3
+backend/data/*.sqlite3
